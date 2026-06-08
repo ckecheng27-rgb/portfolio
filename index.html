@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Portfolio</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--body:#f0ede8;--title:#fff;--accent:#c9a84c;--bg:#0a0a0a;--fs:15px}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:var(--bg);color:var(--body);font-size:var(--fs);overflow-x:hidden}
+.scroll-container{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+.scroll-container::-webkit-scrollbar{display:none}
+.section{position:relative;min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:80px 40px;overflow:hidden}
+
+/* Video / Image BG */
+.bg-media{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.bg-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(10,10,10,.88),rgba(10,10,10,.55),rgba(10,10,10,.88));z-index:1}
+
+/* Nav Dots */
+.nav-dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:14px}
+.nav-dots a{width:8px;height:8px;border-radius:50%;background:rgba(240,237,232,.2);transition:all .4s;text-decoration:none;display:block}
+.nav-dots a:hover,.nav-dots a.active{background:var(--accent);box-shadow:0 0 12px var(--accent);transform:scale(1.3)}
+
+/* Hero */
+#hero{text-align:center}
+#hero .content{position:relative;z-index:2;max-width:800px}
+#hero .tag{font-size:12px;letter-spacing:6px;text-transform:uppercase;color:var(--accent);margin-bottom:30px;font-weight:300}
+#hero .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,.3);margin-bottom:30px;display:none}
+#hero h1{font-size:clamp(36px,6vw,64px);font-weight:200;letter-spacing:4px;margin-bottom:16px;color:var(--title)}
+#hero h1 strong{font-weight:400;color:var(--accent)}
+#hero .subtitle{font-size:clamp(14px,2vw,20px);font-weight:200;letter-spacing:2px;color:rgba(240,237,232,.5);margin-bottom:10px}
+#hero .desc{font-size:13px;color:rgba(240,237,232,.3);letter-spacing:1px;max-width:500px;margin:0 auto}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(240,237,232,.3);font-size:11px;letter-spacing:2px;animation:float 2s ease-in-out infinite}
+.scroll-hint .arrow{width:16px;height:16px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg)}
+@keyframes float{0%,100%{transform:translateX(-50%)translateY(0)}50%{transform:translateX(-50%)translateY(-8px)}}
+
+/* Section Title */
+.section-title{position:relative;z-index:2;font-size:clamp(28px,4vw,48px);font-weight:200;letter-spacing:4px;text-align:center;margin-bottom:12px;color:var(--title)}
+.section-title em{font-style:normal;color:var(--accent)}
+.section-divider{width:30px;height:1px;background:var(--accent);margin:0 auto 40px}
+
+/* About */
+#about .about-wrap{position:relative;z-index:2;max-width:600px;text-align:center}
+#about .about-wrap p{font-size:14px;font-weight:200;line-height:2;color:rgba(240,237,232,.55);letter-spacing:1px}
+
+/* Works Grid */
+.works-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1100px;width:100%}
+.work-card{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer;border-radius:8px;border:1px solid rgba(255,255,255,.06);transition:all .4s}
+.work-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.work-card .card-media{width:100%;height:100%;object-fit:cover}
+.work-card .card-overlay{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.work-card h3{font-size:16px;font-weight:300;letter-spacing:2px;color:var(--title);margin-bottom:4px}
+.work-card .card-desc{font-size:11px;color:rgba(240,237,232,.4);letter-spacing:1px}
+.work-card .card-tag{position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:2px;color:var(--accent);background:rgba(0,0,0,.6);padding:4px 10px;border-radius:3px}
+
+/* Lightbox */
+.lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox.show{opacity:1;pointer-events:auto}
+.lightbox-close{position:fixed;top:24px;right:28px;z-index:210;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;opacity:.5;transition:opacity .3s}
+.lightbox-close:hover{opacity:1}
+.lightbox-content{max-width:90vw;max-height:85vh;display:flex;flex-direction:column;align-items:center;gap:20px}
+.lightbox-content img,.lightbox-content video{max-width:100%;max-height:70vh;border-radius:6px;object-fit:contain}
+.lightbox-content .lb-title{font-size:22px;font-weight:300;letter-spacing:3px;color:var(--title)}
+.lightbox-content .lb-desc{font-size:13px;color:rgba(240,237,232,.4);max-width:600px;text-align:center;line-height:1.8}
+
+/* Footer */
+#footer{text-align:center}
+#footer .footer-content{position:relative;z-index:2}
+#footer .footer-text{font-size:13px;letter-spacing:2px;color:rgba(240,237,232,.35);margin-bottom:8px}
+#footer .footer-link{font-size:11px;color:rgba(240,237,232,.2);letter-spacing:1px}
+
+/* Fade */
+.fade-in{opacity:0;transform:translateY(30px);transition:all .8s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Admin Link */
+.admin-link{position:fixed;bottom:20px;right:20px;z-index:99;opacity:.1;transition:opacity .3s}
+.admin-link:hover{opacity:1}
+.admin-link a{color:var(--accent);text-decoration:none;font-size:10px;letter-spacing:1px;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:3px;border:1px solid rgba(201,168,76,.15)}
+
+@media(max-width:768px){
+  .section{padding:60px 20px}
+  .works-grid{grid-template-columns:1fr}
+  .nav-dots{right:12px;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" id="navDots">
+  <a href="#hero"></a><a href="#about"></a><a href="#works"></a><a href="#footer"></a>
+</nav>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">&times;</button>
+  <div class="lightbox-content" id="lbContent"></div>
+</div>
+
+<div class="scroll-container" id="scrollContainer">
+
+<!-- HERO -->
+<section class="section" id="hero">
+  <video class="bg-media" id="heroBg" autoplay muted loop playsinline></video>
+  <div class="bg-overlay"></div>
+  <div class="content fade-in">
+    <div class="tag" id="heroTag">CREATIVE DIRECTOR</div>
+    <h1 id="heroName">HI, I'M <strong>NAME</strong></h1>
+    <div class="subtitle" id="heroSub"></div>
+    <div class="desc" id="heroDesc"></div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="arrow"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <video class="bg-media" id="aboutBg" autoplay muted loop playsinline></video>
+  <div class="bg-overlay"></div>
+  <div class="section-title fade-in" id="aboutTitle">ABOUT <em>ME</em></div>
+  <div class="section-divider"></div>
+  <div class="about-wrap fade-in"><p id="aboutText"></p></div>
+</section>
+
+<!-- WORKS -->
+<section class="section" id="works">
+  <video class="bg-media" id="worksBg" autoplay muted loop playsinline></video>
+  <div class="bg-overlay"></div>
+  <div class="section-title fade-in" id="worksTitle">MY <em>WORKS</em></div>
+  <div class="section-divider"></div>
+  <div class="works-grid fade-in" id="worksGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<section class="section" id="footer">
+  <video class="bg-media" id="footerBg" autoplay muted loop playsinline></video>
+  <div class="bg-overlay"></div>
+  <div class="footer-content fade-in">
+    <div class="footer-text" id="footerText"></div>
+    <div class="footer-link" id="footerLink"></div>
+  </div>
+</section>
+
+</div>
+
+<div class="admin-link"><a href="admin.html">⚙</a></div>
+
+<script>
+var DEFAULTS={
+  heroBgType:'video', heroBgUrl:'https://raw.githubusercontent.com/ckecheng27-rgb/xizihupan-tvc/main/videos/hero-bg.mp4',
+  heroTag:'CREATIVE DIRECTOR', heroName:'HI, I\'M <strong>NAME</strong>', heroSub:'Creative Portfolio', heroDesc:'A collection of creative works, visual experiments, and design explorations.',
+  aboutBgType:'video', aboutBgUrl:'', aboutTitle:'ABOUT <em>ME</em>', aboutText:'Passionate creator exploring the intersection of design, technology, and storytelling. Building visual experiences that leave lasting impressions.',
+  worksBgType:'video', worksBgUrl:'', worksTitle:'MY <em>WORKS</em>',
+  works:[],
+  footerBgType:'video', footerBgUrl:'', footerText:'© 2026 Portfolio', footerLink:'Built with ❤',
+  bodyColor:'#f0ede8', titleColor:'#ffffff', accentColor:'#c9a84c', fontSize:'medium'
+};
+
+function loadConfig(){
+  try{
+    var cfg=JSON.parse(localStorage.getItem('folio_config')||'{}');
+    var c=Object.assign({},DEFAULTS,cfg);
+
+    // Root vars
+    var root=document.documentElement.style;
+    root.setProperty('--body',c.bodyColor||DEFAULTS.bodyColor);
+    root.setProperty('--title',c.titleColor||DEFAULTS.titleColor);
+    root.setProperty('--accent',c.accentColor||DEFAULTS.accentColor);
+    var fsMap={small:'13px',medium:'15px',large:'18px'};
+    root.setProperty('--fs',fsMap[c.fontSize]||'15px');
+
+    // Hero
+    loadBg('heroBg',c.heroBgType,c.heroBgUrl,DEFAULTS.heroBgUrl);
+    h('heroTag',c.heroTag);
+    document.getElementById('heroName').innerHTML=c.heroName||DEFAULTS.heroName;
+    h('heroSub',c.heroSub);
+    h('heroDesc',c.heroDesc);
+
+    // About
+    loadBg('aboutBg',c.aboutBgType,c.aboutBgUrl,null);
+    document.getElementById('aboutTitle').innerHTML=c.aboutTitle||DEFAULTS.aboutTitle;
+    h('aboutText',c.aboutText);
+
+    // Works
+    loadBg('worksBg',c.worksBgType,c.worksBgUrl,null);
+    document.getElementById('worksTitle').innerHTML=c.worksTitle||DEFAULTS.worksTitle;
+    renderWorks(c.works&&c.works.length?c.works:DEFAULTS.works);
+
+    // Footer
+    loadBg('footerBg',c.footerBgType,c.footerBgUrl,null);
+    h('footerText',c.footerText);
+    h('footerLink',c.footerLink);
+  }catch(e){console.error(e)}
+}
+
+function h(id,v){var el=document.getElementById(id);if(el&&v!==undefined)el.textContent=v;}
+
+function loadBg(id,type,url,fallback){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var final=url||fallback||'';
+  if(!final){el.style.display='none';return;}
+  el.style.display='';
+  if(type==='image'){
+    if(el.tagName==='VIDEO'){var img=document.createElement('img');img.className='bg-media';img.id=id;img.src=final;el.parentNode.replaceChild(img,el);}
+    else el.src=final;
+  }else{
+    if(el.tagName==='IMG'){var vid=document.createElement('video');vid.className='bg-media';vid.id=id;vid.autoplay=true;vid.muted=true;vid.loop=true;vid.playsInline=true;vid.src=final;el.parentNode.replaceChild(vid,el);}
+    else el.src=final;
+  }
+}
+
+function renderWorks(works){
+  var g=document.getElementById('worksGrid');
+  g.innerHTML='';
+  (works||[]).forEach(function(w,i){
+    if(!w)return;
+    var card=document.createElement('div');
+    card.className='work-card fade-in';
+    card.innerHTML=(w.type==='video'?'<video class="card-media" autoplay muted loop playsinline src="'+w.url+'"></video>':'<img class="card-media" src="'+w.url+'" alt="">')+
+      (w.tag?'<div class="card-tag">'+w.tag+'</div>':'')+
+      '<div class="card-overlay"><h3>'+w.title+'</h3>'+(w.desc?'<div class="card-desc">'+w.desc+'</div>':'')+'</div>';
+    card.addEventListener('click',function(){openLightbox(w)});
+    g.appendChild(card);
+  });
+}
+
+function openLightbox(w){
+  var lb=document.getElementById('lbContent');
+  var media=w.bigUrl||w.url;
+  lb.innerHTML=(w.type==='video'
+    ?'<video src="'+media+'" autoplay controls style="max-width:90vw;max-height:70vh"></video>'
+    :'<img src="'+media+'" alt="">')+
+    '<div class="lb-title">'+w.title+'</div>'+
+    (w.desc?'<div class="lb-desc">'+w.desc+'</div>':'');
+  document.getElementById('lightbox').classList.add('show');
+}
+
+document.getElementById('lbClose').addEventListener('click',function(){
+  var lb=document.getElementById('lightbox');
+  lb.classList.remove('show');
+  document.getElementById('lbContent').innerHTML='';
+});
+document.getElementById('lightbox').addEventListener('click',function(e){
+  if(e.target===this)document.getElementById('lbClose').click();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lbClose').click()});
+
+// Nav dots
+var sec=document.querySelectorAll('.section'),dot=document.querySelectorAll('.nav-dots a');
+var SC=document.getElementById('scrollContainer');
+SC.addEventListener('scroll',function(){
+  var cur=0;sec.forEach(function(s,i){if(s.getBoundingClientRect().top<=window.innerHeight/2)cur=i});
+  dot.forEach(function(d,i){d.classList.toggle('active',i===cur)});
+});
+
+// Fade
+var obs=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(function(e){obs.observe(e)});
+
+loadConfig();
+</script>
+</body>
+</html>

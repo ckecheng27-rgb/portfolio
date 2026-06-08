@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>后台管理</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:#0a0a0a;color:#e0ddd6}
+.login-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 20px}
+.login-box{max-width:340px;width:100%}
+.login-box h1{font-size:22px;font-weight:200;letter-spacing:4px;text-align:center;margin-bottom:30px}
+.login-box h1 strong{font-weight:300;color:#c9a84c}
+.login-box .f{margin-bottom:14px}
+.login-box .f label{display:block;font-size:10px;color:rgba(224,221,214,.25);letter-spacing:2px;margin-bottom:6px}
+.login-box .f input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#e0ddd6;padding:10px 14px;font-size:14px;border-radius:6px;outline:none}
+.login-box .f input:focus{border-color:#c9a84c}
+.login-btn{width:100%;padding:12px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-size:13px;letter-spacing:3px;cursor:pointer;border-radius:6px;transition:all .3s}
+.login-btn:hover{background:#c9a84c;color:#0a0a0a}
+.login-error{color:#e06060;font-size:11px;text-align:center;margin-top:10px;display:none}
+
+.panel{display:none;padding:30px 20px;max-width:900px;margin:0 auto}
+.panel.show{display:block}
+.panel h1{font-size:20px;font-weight:200;letter-spacing:3px;margin-bottom:4px}
+.panel h1 strong{font-weight:300;color:#c9a84c}
+.panel .sub{font-size:10px;color:rgba(224,221,214,.2);letter-spacing:2px;margin-bottom:24px}
+
+.block{border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.012);margin-bottom:14px;padding:18px 20px;border-radius:6px}
+.block h3{font-size:12px;font-weight:300;letter-spacing:2px;color:#c9a84c;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(201,168,76,.1)}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:10px;color:rgba(224,221,214,.25);letter-spacing:1px;margin-bottom:4px}
+.f input,.f textarea,.f select{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:#e0ddd6;padding:7px 10px;font-size:12px;border-radius:4px;outline:none;font-family:inherit}
+.f textarea{resize:vertical;min-height:50px;line-height:1.6}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:#c9a84c}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Works */
+.work-item{border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:4px;margin-bottom:10px;position:relative}
+.work-item .del-btn{position:absolute;top:8px;right:8px;background:none;border:1px solid rgba(224,96,96,.3);color:#e06060;font-size:10px;padding:2px 8px;cursor:pointer;border-radius:3px}
+.work-item .del-btn:hover{background:rgba(224,96,96,.1)}
+.btn-sm{padding:6px 16px;border:1px solid #c9a84c;background:transparent;color:#c9a84c;font-size:11px;letter-spacing:1px;cursor:pointer;border-radius:4px;transition:all .3s}
+.btn-sm:hover{background:#c9a84c;color:#0a0a0a}
+
+.btn-row{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.btn{border:1px solid #c9a84c;background:transparent;color:#c9a84c;font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:4px;transition:all .3s;padding:10px 20px}
+.btn:hover{background:#c9a84c;color:#0a0a0a}
+.btn.primary{background:#c9a84c;color:#0a0a0a}
+.btn.danger{border-color:rgba(224,96,96,.3);color:#e06060}
+.btn.danger:hover{background:rgba(224,96,96,.1)}
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#c9a84c;color:#0a0a0a;padding:10px 28px;border-radius:4px;font-size:12px;letter-spacing:1px;z-index:999;display:none}
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginWrap">
+  <div class="login-box">
+    <h1>PORTFOLIO <strong>ADMIN</strong></h1>
+    <div class="f"><label>账号</label><input type="text" id="loginUser" placeholder="输入账号" autocomplete="off"></div>
+    <div class="f"><label>密码</label><input type="password" id="loginPass" placeholder="输入密码"></div>
+    <button class="login-btn" onclick="doLogin()">登 录</button>
+    <div class="login-error" id="loginError">账号或密码错误</div>
+  </div>
+</div>
+
+<div class="panel" id="panelWrap">
+  <h1>PORTFOLIO <strong>ADMIN</strong></h1>
+  <div class="sub">编辑完成后保存，然后刷新主页面即可看到效果</div>
+
+  <!-- Style -->
+  <div class="block">
+    <h3>🎨 全局样式</h3>
+    <div class="row">
+      <div class="f"><label>正文颜色</label><input type="color" id="bodyColor" value="#f0ede8"></div>
+      <div class="f"><label>标题颜色</label><input type="color" id="titleColor" value="#ffffff"></div>
+      <div class="f"><label>强调色</label><input type="color" id="accentColor" value="#c9a84c"></div>
+      <div class="f"><label>字体大小</label><select id="fontSize"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="block">
+    <h3>🏠 Hero 首屏</h3>
+    <div class="row">
+      <div class="f"><label>背景类型</label><select id="heroBgType"><option value="video">视频</option><option value="image">图片</option></select></div>
+      <div class="f"><label>背景URL</label><input type="text" id="heroBgUrl" placeholder="视频或图片链接"></div>
+    </div>
+    <div class="f"><label>标签小字</label><input type="text" id="heroTag"></div>
+    <div class="f"><label>大标题（支持 <strong>加粗</strong>）</label><input type="text" id="heroName"></div>
+    <div class="f"><label>副标题</label><input type="text" id="heroSub"></div>
+    <div class="f"><label>描述</label><textarea id="heroDesc"></textarea></div>
+  </div>
+
+  <!-- About -->
+  <div class="block">
+    <h3>📝 关于我</h3>
+    <div class="row">
+      <div class="f"><label>背景类型</label><select id="aboutBgType"><option value="video">视频</option><option value="image">图片</option><option value="none">无(暗色)</option></select></div>
+      <div class="f"><label>背景URL</label><input type="text" id="aboutBgUrl" placeholder="可为空"></div>
+    </div>
+    <div class="f"><label>标题（支持 <em>强调</em>）</label><input type="text" id="aboutTitle"></div>
+    <div class="f"><label>内容</label><textarea id="aboutText" rows="3"></textarea></div>
+  </div>
+
+  <!-- Works -->
+  <div class="block">
+    <h3>🖼 作品集</h3>
+    <div class="row">
+      <div class="f"><label>背景类型</label><select id="worksBgType"><option value="video">视频</option><option value="image">图片</option><option value="none">无</option></select></div>
+      <div class="f"><label>背景URL</label><input type="text" id="worksBgUrl" placeholder="可为空"></div>
+    </div>
+    <div class="f"><label>区块标题</label><input type="text" id="worksTitle"></div>
+    <div id="worksEditor" style="margin-top:10px"></div>
+    <button class="btn-sm" onclick="addWork()" style="margin-top:8px">+ 添加作品</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="block">
+    <h3>🏁 底部</h3>
+    <div class="row">
+      <div class="f"><label>背景类型</label><select id="footerBgType"><option value="video">视频</option><option value="image">图片</option><option value="none">无</option></select></div>
+      <div class="f"><label>背景URL</label><input type="text" id="footerBgUrl" placeholder="可为空"></div>
+    </div>
+    <div class="f"><label>文字</label><input type="text" id="footerText"></div>
+    <div class="f"><label>链接</label><input type="text" id="footerLink"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn primary" onclick="saveConfig()">💾 保存配置</button>
+    <button class="btn" onclick="resetConfig()">↺ 恢复默认</button>
+    <button class="btn" onclick="window.open('./','_blank')">👁 预览</button>
+    <button class="btn danger" onclick="logout()">🚪 退出</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var ACCOUNT='admin',PASS='hello2026';
+
+var DEFAULTS={
+  heroBgType:'video',heroBgUrl:'https://raw.githubusercontent.com/ckecheng27-rgb/xizihupan-tvc/main/videos/hero-bg.mp4',
+  heroTag:'CREATIVE DIRECTOR',heroName:'HI, I\'M <strong>NAME</strong>',heroSub:'Creative Portfolio',heroDesc:'A collection of creative works, visual experiments, and design explorations.',
+  aboutBgType:'video',aboutBgUrl:'',aboutTitle:'ABOUT <em>ME</em>',aboutText:'Passionate creator exploring the intersection of design, technology, and storytelling. Building visual experiences that leave lasting impressions.',
+  worksBgType:'video',worksBgUrl:'',worksTitle:'MY <em>WORKS</em>',
+  works:[],
+  footerBgType:'video',footerBgUrl:'',footerText:'© 2026 Portfolio',footerLink:'Built with ❤',
+  bodyColor:'#f0ede8',titleColor:'#ffffff',accentColor:'#c9a84c',fontSize:'medium'
+};
+
+var tempWorks=[];
+
+function doLogin(){
+  var u=document.getElementById('loginUser').value.trim();
+  var p=document.getElementById('loginPass').value.trim();
+  if(u===ACCOUNT&&p===PASS){
+    document.getElementById('loginWrap').style.display='none';
+    document.getElementById('panelWrap').classList.add('show');
+    loadConfig();
+  }else{
+    document.getElementById('loginError').style.display='block';
+  }
+}
+function logout(){
+  document.getElementById('panelWrap').classList.remove('show');
+  document.getElementById('loginWrap').style.display='flex';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginError').style.display='none';
+}
+
+function loadConfig(){
+  try{
+    var d=JSON.parse(localStorage.getItem('folio_config')||'{}');
+    var all=Object.keys(DEFAULTS);
+    all.forEach(function(k){
+      var el=document.getElementById(k);
+      if(!el)return;
+      if(k==='works'){
+        tempWorks=JSON.parse(JSON.stringify(d.works&&d.works.length?d.works:DEFAULTS.works));
+        renderWorksEditor();
+      }else if(d[k]!==undefined){
+        el.value=d[k];
+      }else{
+        el.value=DEFAULTS[k];
+      }
+    });
+  }catch(e){}
+}
+
+function saveConfig(){
+  var cfg={};
+  Object.keys(DEFAULTS).forEach(function(k){
+    if(k==='works'){cfg.works=tempWorks;return;}
+    var el=document.getElementById(k);
+    if(el)cfg[k]=el.value;
+  });
+  localStorage.setItem('folio_config',JSON.stringify(cfg));
+  showToast('✅ 已保存！刷新主页面查看效果');
+}
+
+function resetConfig(){
+  if(!confirm('恢复默认？所有修改将丢失。'))return;
+  localStorage.removeItem('folio_config');
+  Object.keys(DEFAULTS).forEach(function(k){
+    if(k==='works'){tempWorks=JSON.parse(JSON.stringify(DEFAULTS.works));renderWorksEditor();return;}
+    var el=document.getElementById(k);
+    if(el)el.value=DEFAULTS[k];
+  });
+  showToast('↺ 已恢复默认');
+}
+
+// Works editor
+function renderWorksEditor(){
+  var div=document.getElementById('worksEditor');
+  var h='';
+  tempWorks.forEach(function(w,i){
+    h+='<div class="work-item">'+
+      '<button class="del-btn" onclick="delWork('+i+')">删除</button>'+
+      '<div class="row"><div class="f"><label>类型</label><select onchange="tempWorks['+i+'].type=this.value"><option value="image"'+(w.type==='image'?' selected':'')+'>图片</option><option value="video"'+(w.type==='video'?' selected':'')+'>视频</option></select></div>'+
+      '<div class="f"><label>标签</label><input type="text" value="'+(w.tag||'')+'" onchange="tempWorks['+i+'].tag=this.value"></div></div>'+
+      '<div class="f"><label>标题</label><input type="text" value="'+(w.title||'')+'" onchange="tempWorks['+i+'].title=this.value"></div>'+
+      '<div class="f"><label>描述</label><input type="text" value="'+(w.desc||'')+'" onchange="tempWorks['+i+'].desc=this.value"></div>'+
+      '<div class="f"><label>卡片URL</label><input type="text" value="'+(w.url||'')+'" onchange="tempWorks['+i+'].url=this.value"></div>'+
+      '<div class="f"><label>大图/视频URL（点开查看）</label><input type="text" value="'+(w.bigUrl||'')+'" onchange="tempWorks['+i+'].bigUrl=this.value"></div>'+
+      '</div>';
+  });
+  div.innerHTML=h;
+}
+
+function addWork(){
+  tempWorks.push({type:'image',tag:'NEW',title:'作品 '+(tempWorks.length+1),desc:'',url:'',bigUrl:''});
+  renderWorksEditor();
+}
+
+function delWork(i){
+  if(!confirm('删除这个作品？'))return;
+  tempWorks.splice(i,1);
+  renderWorksEditor();
+}
+
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(function(){t.style.display='none'},2000);
+}
+
+document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+document.getElementById('loginUser').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginPass').focus()});
+</script>
+</body>
+</html>
