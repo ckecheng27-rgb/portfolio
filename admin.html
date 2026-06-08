@@ -138,19 +138,39 @@ function initAllDrops(){
     if(!id)return;
     dropData[id]={zone:dz,file:null,key:'',img:dz.querySelector('img.dz-preview'),vid:dz.querySelector('video.dz-preview'),delBtn:dz.querySelector('.dz-del')};
 
-    // File input on change
+    // File input on change (click-to-select)
     var input=dz.querySelector('input[type=file]');
     input.addEventListener('change',function(){
-      if(input.files[0])setDropFile(id,input.files[0]);
+      if(input.files && input.files[0])setDropFile(id,input.files[0]);
     });
-
-    // Click zone to trigger file input (input covers full zone with opacity:0)
-    // Already works because input has position:absolute;inset:0;opacity:0
 
     // Reset input value after each use so same file can be re-selected
     input.addEventListener('click',function(){this.value=''});
 
-    // Delete button already has onclick inline
+    // ── DRAG & DROP on the drop-zone div ──
+    dz.addEventListener('dragover',function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      dz.classList.add('hover');
+    });
+    dz.addEventListener('dragleave',function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      dz.classList.remove('hover');
+    });
+    dz.addEventListener('drop',function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      dz.classList.remove('hover');
+      var files=e.dataTransfer.files;
+      if(files && files.length>0){
+        // Push file into the hidden input so 'change' event fires
+        var dt=new DataTransfer();
+        dt.items.add(files[0]);
+        input.files=dt.files;
+        input.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    });
   });
 }
 
