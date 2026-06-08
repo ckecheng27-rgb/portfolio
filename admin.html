@@ -17,13 +17,11 @@ body{font-family:-apple-system,"PingFang SC",sans-serif;background:#0a0a0a;color
 .login-btn{width:100%;padding:12px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-size:13px;letter-spacing:3px;cursor:pointer;border-radius:6px;transition:all .3s}
 .login-btn:hover{background:#c9a84c;color:#0a0a0a}
 .login-error{color:#e06060;font-size:11px;text-align:center;margin-top:10px;display:none}
-
 .panel{display:none;padding:30px 20px;max-width:900px;margin:0 auto}
 .panel.show{display:block}
 .panel h1{font-size:20px;font-weight:200;letter-spacing:3px;margin-bottom:4px}
 .panel h1 strong{font-weight:300;color:#c9a84c}
 .panel .sub{font-size:10px;color:rgba(224,221,214,.2);letter-spacing:2px;margin-bottom:24px}
-
 .block{border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.012);margin-bottom:14px;padding:18px 20px;border-radius:6px}
 .block h3{font-size:12px;font-weight:300;letter-spacing:2px;color:#c9a84c;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(201,168,76,.1)}
 .f{margin-bottom:10px}
@@ -34,40 +32,37 @@ body{font-family:-apple-system,"PingFang SC",sans-serif;background:#0a0a0a;color
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 /* Drop Zone */
-.drop-zone{border:2px dashed rgba(255,255,255,.1);border-radius:6px;padding:20px;text-align:center;cursor:pointer;transition:all .3s;margin-bottom:6px;position:relative}
-.drop-zone:hover,.drop-zone.drag{border-color:#c9a84c;background:rgba(201,168,76,.04)}
-.drop-zone .dz-text{font-size:11px;color:rgba(224,221,214,.3);letter-spacing:1px}
-.drop-zone .dz-text span{color:#c9a84c}
-.drop-zone .dz-prev{max-width:100%;max-height:120px;border-radius:4px;display:none;margin:0 auto 6px}
-.drop-zone.has-file .dz-text{display:none}
-.drop-zone.has-file .dz-prev{display:block}
-.drop-zone input[type=file]{display:none}
-.dz-remove{position:absolute;top:8px;right:8px;background:rgba(224,96,96,.8);border:none;color:#fff;font-size:10px;padding:3px 8px;border-radius:3px;cursor:pointer;display:none}
-.drop-zone.has-file .dz-remove{display:block}
+.drop-zone{border:2px dashed rgba(201,168,76,.2);border-radius:8px;padding:24px 20px;text-align:center;cursor:pointer;transition:all .3s;margin-bottom:6px;position:relative;min-height:100px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.drop-zone:hover,.drop-zone.hover{border-color:#c9a84c;background:rgba(201,168,76,.06)}
+.drop-zone .dz-icon{font-size:32px;opacity:.4}
+.drop-zone .dz-text{font-size:12px;color:rgba(224,221,214,.4);letter-spacing:1px}
+.drop-zone .dz-text b{color:#c9a84c}
+.drop-zone .dz-preview{max-width:100%;max-height:150px;border-radius:4px;display:none}
+.drop-zone.has-file .dz-icon,.drop-zone.has-file .dz-text{display:none}
+.drop-zone.has-file .dz-preview{display:block}
+.drop-zone .dz-del{position:absolute;top:6px;right:6px;width:24px;height:24px;background:rgba(224,96,96,.8);border:none;color:#fff;font-size:12px;border-radius:12px;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1}
+.drop-zone.has-file .dz-del{display:flex}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
 
-/* Works */
 .work-item{border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:4px;margin-bottom:10px;position:relative}
 .work-item .del-btn{position:absolute;top:8px;right:8px;background:none;border:1px solid rgba(224,96,96,.3);color:#e06060;font-size:10px;padding:2px 8px;cursor:pointer;border-radius:3px}
 .work-item .del-btn:hover{background:rgba(224,96,96,.1)}
 .btn-sm{padding:6px 16px;border:1px solid #c9a84c;background:transparent;color:#c9a84c;font-size:11px;letter-spacing:1px;cursor:pointer;border-radius:4px;transition:all .3s}
 .btn-sm:hover{background:#c9a84c;color:#0a0a0a}
-
 .btn-row{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
 .btn{border:1px solid #c9a84c;background:transparent;color:#c9a84c;font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:4px;transition:all .3s;padding:10px 20px}
 .btn:hover{background:#c9a84c;color:#0a0a0a}
 .btn.primary{background:#c9a84c;color:#0a0a0a}
 .btn.danger{border-color:rgba(224,96,96,.3);color:#e06060}
 .btn.danger:hover{background:rgba(224,96,96,.1)}
-
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#c9a84c;color:#0a0a0a;padding:10px 28px;border-radius:4px;font-size:12px;letter-spacing:1px;z-index:999;display:none}
 </style>
 </head>
 <body>
-
 <div class="login-wrap" id="loginWrap">
   <div class="login-box">
     <h1>PORTFOLIO <strong>ADMIN</strong></h1>
-    <div class="f"><label>账号</label><input type="text" id="loginUser" placeholder="输入账号" autocomplete="off"></div>
+    <div class="f"><label>账号</label><input type="text" id="loginUser" placeholder="输入账号"></div>
     <div class="f"><label>密码</label><input type="password" id="loginPass" placeholder="输入密码"></div>
     <button class="login-btn" onclick="doLogin()">登 录</button>
     <div class="login-error" id="loginError">账号或密码错误</div>
@@ -75,197 +70,128 @@ body{font-family:-apple-system,"PingFang SC",sans-serif;background:#0a0a0a;color
 </div>
 
 <div class="panel" id="panelWrap">
-  <h1>PORTFOLIO <strong>ADMIN</strong></h1>
-  <div class="sub">直接拖入图片/视频文件即可上传，无需填链接</div>
+<h1>PORTFOLIO <strong>ADMIN</strong></h1>
+<div class="sub">直接拖拽文件上传，或点击虚线区域选择文件</div>
 
-  <!-- Style -->
-  <div class="block">
-    <h3>🎨 全局样式</h3>
-    <div class="row">
-      <div class="f"><label>正文颜色</label><input type="color" id="bodyColor" value="#f0ede8"></div>
-      <div class="f"><label>标题颜色</label><input type="color" id="titleColor" value="#ffffff"></div>
-      <div class="f"><label>强调色</label><input type="color" id="accentColor" value="#c9a84c"></div>
-      <div class="f"><label>字体大小</label><select id="fontSize"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></div>
-    </div>
-  </div>
+<div class="block"><h3>🎨 全局样式</h3>
+<div class="row">
+<div class="f"><label>正文颜色</label><input type="color" id="bodyColor"></div>
+<div class="f"><label>标题颜色</label><input type="color" id="titleColor"></div>
+<div class="f"><label>强调色</label><input type="color" id="accentColor"></div>
+<div class="f"><label>字体大小</label><select id="fontSize"><option value="small">小</option><option value="medium">中</option><option value="large">大</option></select></div>
+</div></div>
 
-  <!-- Hero -->
-  <div class="block">
-    <h3>🏠 Hero 首屏</h3>
-    <div class="row">
-      <div class="f"><label>背景类型</label><select id="heroBgType"><option value="video">视频</option><option value="image">图片</option></select></div>
-      <div class="f"><label>或拖入文件替换背景</label><div class="drop-zone" id="dz_heroBg"><input type="file" accept="image/*,video/*"><div class="dz-text">拖入<span>图片/视频</span>，或点击选择</div><img class="dz-prev"><video class="dz-prev" muted loop style="max-height:120px"></video><button class="dz-remove">✕</button></div></div>
-    </div>
-    <div class="f"><label>标签小字</label><input type="text" id="heroTag"></div>
-    <div class="f"><label>大标题（支持 &lt;strong&gt;加粗&lt;/strong&gt;）</label><input type="text" id="heroName"></div>
-    <div class="f"><label>副标题</label><input type="text" id="heroSub"></div>
-    <div class="f"><label>描述</label><textarea id="heroDesc"></textarea></div>
-  </div>
+<div class="block"><h3>🏠 Hero 首屏</h3>
+<div class="f"><label>背景文件 👇</label><div class="drop-zone" id="dz_heroBg"><div class="dz-icon">📁</div><div class="dz-text">拖入<b>图片/视频</b>，或点击此处选择</div><img class="dz-preview"><video class="dz-preview" muted loop></video><button class="dz-del" onclick="event.stopPropagation();removeDropFile('dz_heroBg')">✕</button><input type="file" accept="image/*,video/*"></div></div>
+<div class="f"><label>标签小字</label><input type="text" id="heroTag"></div>
+<div class="f"><label>大标题 (支持 &lt;strong&gt;加粗&lt;/strong&gt;)</label><input type="text" id="heroName"></div>
+<div class="f"><label>副标题</label><input type="text" id="heroSub"></div>
+<div class="f"><label>描述</label><textarea id="heroDesc" rows="2"></textarea></div>
+</div>
 
-  <!-- About -->
-  <div class="block">
-    <h3>📝 关于我</h3>
-    <div class="f"><label>背景文件（拖入替换）</label><div class="drop-zone" id="dz_aboutBg"><input type="file" accept="image/*,video/*"><div class="dz-text">拖入<span>图片/视频</span>，留空则为纯色背景</div><img class="dz-prev"><video class="dz-prev" muted loop style="max-height:120px"></video><button class="dz-remove">✕</button></div></div>
-    <div class="row">
-      <div class="f"><label>背景类型（自动识别）</label><select id="aboutBgType" disabled style="opacity:.5"><option value="none">无</option><option value="image">图片</option><option value="video">视频</option></select></div>
-    </div>
-    <div class="f"><label>标题（支持 &lt;em&gt;强调&lt;/em&gt;）</label><input type="text" id="aboutTitle"></div>
-    <div class="f"><label>内容</label><textarea id="aboutText" rows="3"></textarea></div>
-  </div>
+<div class="block"><h3>📝 关于我</h3>
+<div class="f"><label>背景文件 👇</label><div class="drop-zone" id="dz_aboutBg"><div class="dz-icon">📁</div><div class="dz-text">拖入<b>图片/视频</b>，留空则为纯色背景</div><img class="dz-preview"><video class="dz-preview" muted loop></video><button class="dz-del" onclick="event.stopPropagation();removeDropFile('dz_aboutBg')">✕</button><input type="file" accept="image/*,video/*"></div></div>
+<div class="f"><label>标题 (支持 &lt;em&gt;强调&lt;/em&gt;)</label><input type="text" id="aboutTitle"></div>
+<div class="f"><label>内容</label><textarea id="aboutText" rows="3"></textarea></div>
+</div>
 
-  <!-- Works -->
-  <div class="block">
-    <h3>🖼 作品集</h3>
-    <div class="f"><label>区块背景文件</label><div class="drop-zone" id="dz_worksBg"><input type="file" accept="image/*,video/*"><div class="dz-text">拖入<span>图片/视频</span>，留空则为纯色</div><img class="dz-prev"><video class="dz-prev" muted loop style="max-height:120px"></video><button class="dz-remove">✕</button></div></div>
-    <div class="f"><label>区块标题</label><input type="text" id="worksTitle"></div>
-    <div id="worksEditor" style="margin-top:10px"></div>
-    <button class="btn-sm" onclick="addWork()" style="margin-top:8px">+ 添加作品</button>
-  </div>
+<div class="block"><h3>🖼 作品集</h3>
+<div class="f"><label>区块背景 👇</label><div class="drop-zone" id="dz_worksBg"><div class="dz-icon">📁</div><div class="dz-text">拖入<b>图片/视频</b>，留空则为纯色</div><img class="dz-preview"><video class="dz-preview" muted loop></video><button class="dz-del" onclick="event.stopPropagation();removeDropFile('dz_worksBg')">✕</button><input type="file" accept="image/*,video/*"></div></div>
+<div class="f"><label>标题</label><input type="text" id="worksTitle"></div>
+<div id="worksEditor" style="margin-top:10px"></div>
+<button class="btn-sm" onclick="addWork()" style="margin-top:8px">+ 添加作品</button>
+</div>
 
-  <!-- Footer -->
-  <div class="block">
-    <h3>🏁 底部</h3>
-    <div class="f"><label>背景文件</label><div class="drop-zone" id="dz_footerBg"><input type="file" accept="image/*,video/*"><div class="dz-text">拖入<span>图片/视频</span>，留空则为纯色</div><img class="dz-prev"><video class="dz-prev" muted loop style="max-height:120px"></video><button class="dz-remove">✕</button></div></div>
-    <div class="f"><label>文字</label><input type="text" id="footerText"></div>
-    <div class="f"><label>链接</label><input type="text" id="footerLink"></div>
-  </div>
+<div class="block"><h3>🏁 底部</h3>
+<div class="f"><label>背景文件 👇</label><div class="drop-zone" id="dz_footerBg"><div class="dz-icon">📁</div><div class="dz-text">拖入<b>图片/视频</b>，留空则为纯色</div><img class="dz-preview"><video class="dz-preview" muted loop></video><button class="dz-del" onclick="event.stopPropagation();removeDropFile('dz_footerBg')">✕</button><input type="file" accept="image/*,video/*"></div></div>
+<div class="f"><label>文字</label><input type="text" id="footerText"></div>
+<div class="f"><label>链接</label><input type="text" id="footerLink"></div>
+</div>
 
-  <div class="btn-row">
-    <button class="btn primary" onclick="saveConfig()">💾 保存全部</button>
-    <button class="btn" onclick="resetConfig()">↺ 恢复默认</button>
-    <button class="btn" onclick="window.open('./','_blank')">👁 预览</button>
-    <button class="btn danger" onclick="logout()">🚪 退出</button>
-  </div>
+<div class="btn-row">
+<button class="btn primary" onclick="saveConfig()">💾 保存全部</button>
+<button class="btn" onclick="resetConfig()">↺ 恢复默认</button>
+<button class="btn" onclick="window.open('./','_blank')">👁 预览</button>
+<button class="btn danger" onclick="logout()">🚪 退出</button>
+</div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 var ACCOUNT='admin',PASS='hello2026';
-
-var DEFAULTS={
-  heroBgType:'video',heroBgKey:'',heroTag:'CREATIVE DIRECTOR',heroName:'HI, I\'M <strong>NAME</strong>',heroSub:'Creative Portfolio',heroDesc:'A collection of creative works, visual experiments, and design explorations.',
-  aboutBgType:'none',aboutBgKey:'',aboutTitle:'ABOUT <em>ME</em>',aboutText:'Passionate creator exploring the intersection of design, technology, and storytelling.',
-  worksBgType:'none',worksBgKey:'',worksTitle:'MY <em>WORKS</em>',
-  works:[],
-  footerBgType:'none',footerBgKey:'',footerText:'© 2026 Portfolio',footerLink:'Built with ❤',
-  bodyColor:'#f0ede8',titleColor:'#ffffff',accentColor:'#c9a84c',fontSize:'medium'
-};
+var DEFAULTS={heroBgType:'video',heroBgKey:'',heroTag:'CREATIVE DIRECTOR',heroName:'HI, I\'M <strong>NAME</strong>',heroSub:'Creative Portfolio',heroDesc:'A collection of creative works.',aboutBgType:'none',aboutBgKey:'',aboutTitle:'ABOUT <em>ME</em>',aboutText:'Passionate creator exploring design, technology, and storytelling.',worksBgType:'none',worksBgKey:'',worksTitle:'MY <em>WORKS</em>',works:[],footerBgType:'none',footerBgKey:'',footerText:'© 2026 Portfolio',footerLink:'Built with ❤',bodyColor:'#f0ede8',titleColor:'#ffffff',accentColor:'#c9a84c',fontSize:'medium'};
 
 /* IndexedDB */
 var DB_NAME='folio_files',DB_VER=1;
 function openDB(){return new Promise(function(rs,rj){var r=indexedDB.open(DB_NAME,DB_VER);r.onupgradeneeded=function(){r.result.createObjectStore('files')};r.onsuccess=function(){rs(r.result)};r.onerror=function(){rj(r.error)}})}
-
 function saveFile(key,blob){return openDB().then(function(db){return new Promise(function(rs,rj){var t=db.transaction('files','readwrite');t.objectStore('files').put(blob,key);t.oncomplete=function(){rs()};t.onerror=function(){rj(t.error)}})})}
 function getFile(key){return openDB().then(function(db){return new Promise(function(rs,rj){var t=db.transaction('files','readonly');var r=t.objectStore('files').get(key);r.onsuccess=function(){rs(r.result)};r.onerror=function(){rj(r.error)}})})}
 function delFile(key){return openDB().then(function(db){return new Promise(function(rs,rj){var t=db.transaction('files','readwrite');t.objectStore('files').delete(key);t.oncomplete=function(){rs()};t.onerror=function(){rj(t.error)}})})}
-function listFiles(){return openDB().then(function(db){return new Promise(function(rs,rj){var t=db.transaction('files','readonly');var r=t.objectStore('files').getAllKeys();r.onsuccess=function(){rs(r.result)};r.onerror=function(){rj(r.error)}})})}
 
-// Drop zones
-var dropZones={};
-function initDropZone(id){
-  var dz=document.getElementById(id);
-  if(!dz)return;
-  var fileInput=dz.querySelector('input[type=file]');
-  var imgPrev=dz.querySelector('img.dz-prev');
-  var vidPrev=dz.querySelector('video.dz-prev');
-  var removeBtn=dz.querySelector('.dz-remove');
-  var info={dz:dz,fileInput:fileInput,imgPrev:imgPrev,vidPrev:vidPrev,removeBtn:removeBtn,file:null,key:''};
-  dropZones[id]=info;
+/* Drop Zone Logic */
+var dropData={};
 
-  // Click to select
-  dz.addEventListener('click',function(e){if(e.target!==removeBtn)fileInput.click()});
+function initAllDrops(){
+  document.querySelectorAll('.drop-zone').forEach(function(dz){
+    var id=dz.id;
+    if(!id)return;
+    dropData[id]={zone:dz,file:null,key:'',img:dz.querySelector('img.dz-preview'),vid:dz.querySelector('video.dz-preview'),delBtn:dz.querySelector('.dz-del')};
 
-  // File input
-  fileInput.addEventListener('change',function(){if(fileInput.files[0])handleFile(info,fileInput.files[0])});
+    // File input on change
+    var input=dz.querySelector('input[type=file]');
+    input.addEventListener('change',function(){
+      if(input.files[0])setDropFile(id,input.files[0]);
+    });
 
-  // Drag events
-  dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('drag')});
-  dz.addEventListener('dragleave',function(){dz.classList.remove('drag')});
-  dz.addEventListener('drop',function(e){e.preventDefault();dz.classList.remove('drag');if(e.dataTransfer.files[0])handleFile(info,e.dataTransfer.files[0])});
+    // Click zone to trigger file input (input covers full zone with opacity:0)
+    // Already works because input has position:absolute;inset:0;opacity:0
 
-  // Remove
-  removeBtn.addEventListener('click',function(e){e.stopPropagation();removeFile(info)});
+    // Reset input value after each use so same file can be re-selected
+    input.addEventListener('click',function(){this.value=''});
+
+    // Delete button already has onclick inline
+  });
 }
 
-function handleFile(info,file){
-  info.file=file;
-  var isVideo=file.type.startsWith('video/');
-  if(isVideo){
-    info.imgPrev.style.display='none';
-    info.vidPrev.style.display='block';
-    info.vidPrev.src=URL.createObjectURL(file);
+function setDropFile(id,file){
+  var dd=dropData[id];
+  if(!dd)return;
+  dd.file=file;
+  var isVid=file.type.startsWith('video/');
+  if(isVid){
+    dd.img.style.display='none';
+    dd.vid.style.display='block';
+    dd.vid.src=URL.createObjectURL(file);
+    dd.vid.play().catch(function(){});
   }else{
-    info.vidPrev.style.display='none';
-    info.imgPrev.style.display='block';
-    var reader=new FileReader();
-    reader.onload=function(e){info.imgPrev.src=e.target.result};
-    reader.readAsDataURL(file);
+    dd.vid.style.display='none';
+    dd.img.style.display='block';
+    var r=new FileReader();
+    r.onload=function(e){dd.img.src=e.target.result};
+    r.readAsDataURL(file);
   }
-  info.dz.classList.add('has-file');
+  dd.zone.classList.add('has-file');
 }
 
-function removeFile(info){
-  info.file=null;info.key='';
-  if(info.imgPrev)info.imgPrev.src='';
-  if(info.vidPrev)info.vidPrev.src='';
-  info.dz.classList.remove('has-file');
-}
-
-var tempWorks=[];
-var workDropZones=[];
-
-function addWork(){
-  tempWorks.push({type:'image',tag:'NEW',title:'作品 '+(tempWorks.length+1),desc:'',fileKey:'',bigFileKey:''});
-  renderWorksEditor();
-}
-
-function delWork(i){
-  if(!confirm('删除这个作品？'))return;
-  // Clean up files
-  var w=tempWorks[i];
-  if(w.fileKey)delFile(w.fileKey);
-  if(w.bigFileKey)delFile(w.bigFileKey);
-  tempWorks.splice(i,1);
-  renderWorksEditor();
-}
-
-function renderWorksEditor(){
-  var div=document.getElementById('worksEditor');
-  workDropZones=[];
-  var h='';
-  tempWorks.forEach(function(w,i){
-    h+='<div class="work-item">'+
-      '<button class="del-btn" onclick="delWork('+i+')">删除</button>'+
-      '<div class="row"><div class="f"><label>类型</label><select id="w_type_'+i+'" onchange="tempWorks['+i+'].type=this.value"><option value="image"'+(w.type==='image'?' selected':'')+'>图片</option><option value="video"'+(w.type==='video'?' selected':'')+'>视频</option></select></div>'+
-      '<div class="f"><label>标签</label><input type="text" value="'+(w.tag||'')+'" onchange="tempWorks['+i+'].tag=this.value"></div></div>'+
-      '<div class="f"><label>标题</label><input type="text" value="'+(w.title||'')+'" onchange="tempWorks['+i+'].title=this.value"></div>'+
-      '<div class="f"><label>描述</label><input type="text" value="'+(w.desc||'')+'" onchange="tempWorks['+i+'].desc=this.value"></div>'+
-      '<div class="f"><label>卡片封面（拖入图片/视频）</label><div class="drop-zone" id="w_cover_'+i+'"><input type="file" accept="image/*,video/*"><div class="dz-text">拖入<span>图片/视频</span>作为封面</div><img class="dz-prev"><video class="dz-prev" muted loop style="max-height:120px"></video><button class="dz-remove">✕</button></div></div>'+
-      '<div class="f"><label>大图/大视频（点击后查看用，可选）</label><div class="drop-zone" id="w_big_'+i+'"><input type="file" accept="image/*,video/*"><div class="dz-text">拖入<span>大尺寸文件</span>（可选）</div><img class="dz-prev"><video class="dz-prev" muted loop style="max-height:120px"></video><button class="dz-remove">✕</button></div></div>'+
-      '</div>';
-  });
-  div.innerHTML=h;
-
-  // Init work drop zones
-  tempWorks.forEach(function(w,i){
-    initDropZone('w_cover_'+i);
-    initDropZone('w_big_'+i);
-    workDropZones.push({cover:'w_cover_'+i,big:'w_big_'+i});
-  });
+function removeDropFile(id){
+  var dd=dropData[id];
+  if(!dd)return;
+  dd.file=null;dd.key='';
+  dd.img.src='';dd.vid.src='';
+  dd.img.style.display='';dd.vid.style.display='';
+  dd.zone.classList.remove('has-file');
+  var input=dd.zone.querySelector('input[type=file]');
+  if(input)input.value='';
 }
 
 // Login
 function doLogin(){
-  var u=document.getElementById('loginUser').value.trim();
-  var p=document.getElementById('loginPass').value.trim();
-  if(u===ACCOUNT&&p===PASS){
+  if(document.getElementById('loginUser').value.trim()===ACCOUNT&&document.getElementById('loginPass').value.trim()===PASS){
     document.getElementById('loginWrap').style.display='none';
     document.getElementById('panelWrap').classList.add('show');
     loadConfig();
-  }else{
-    document.getElementById('loginError').style.display='block';
-  }
+  }else{document.getElementById('loginError').style.display='block'}
 }
 function logout(){
   document.getElementById('panelWrap').classList.remove('show');
@@ -274,136 +200,131 @@ function logout(){
   document.getElementById('loginError').style.display='none';
 }
 
-// Init all drop zones
-['dz_heroBg','dz_aboutBg','dz_worksBg','dz_footerBg'].forEach(function(id){initDropZone(id)});
+initAllDrops();
 
-function loadConfig(){
-  try{
-    var d=JSON.parse(localStorage.getItem('folio_config')||'{}');
-    Object.keys(DEFAULTS).forEach(function(k){
-      var el=document.getElementById(k);
-      if(!el)return;
-      if(k==='works'){
-        tempWorks=JSON.parse(JSON.stringify(d.works&&d.works.length?d.works:DEFAULTS.works));
-        renderWorksEditor();
-        // Restore work file previews
-        tempWorks.forEach(function(w,i){
-          if(w.fileKey)previewFromDB('w_cover_'+i,w.fileKey);
-          if(w.bigFileKey)previewFromDB('w_big_'+i,w.bigFileKey);
-        });
-      }else if(k.endsWith('BgKey')){
-        // Restore bg preview
-        var bgId=k.replace('Key','');
-        var dzId='dz_'+bgId;
-        var val=d[k]||DEFAULTS[k];
-        if(val)previewFromDB(dzId,val);
-        if(d[bgId+'Type']!==undefined)document.getElementById(bgId+'Type').value=d[bgId+'Type'];
-      }else if(d[k]!==undefined){
-        el.value=d[k];
-      }else{
-        el.value=DEFAULTS[k];
-      }
-    });
-  }catch(e){console.error(e)}
+var tempWorks=[];
+
+function addWork(){tempWorks.push({type:'image',tag:'NEW',title:'作品'+(tempWorks.length+1),desc:'',fileKey:'',bigFileKey:''});renderWorksEditor()}
+function delWork(i){if(!confirm('删除？'))return;var w=tempWorks[i];if(w.fileKey)delFile(w.fileKey);if(w.bigFileKey)delFile(w.bigFileKey);tempWorks.splice(i,1);renderWorksEditor()}
+
+function renderWorksEditor(){
+  var div=document.getElementById('worksEditor');
+  var h='';
+  tempWorks.forEach(function(w,i){
+    h+='<div class="work-item">'+
+      '<button class="del-btn" onclick="delWork('+i+')">删除</button>'+
+      '<div class="row"><div class="f"><label>类型</label><select onchange="tempWorks['+i+'].type=this.value"><option value="image"'+(w.type==='image'?' selected':'')+'>图片</option><option value="video"'+(w.type==='video'?' selected':'')+'>视频</option></select></div>'+
+      '<div class="f"><label>标签</label><input type="text" value="'+(w.tag||'')+'" onchange="tempWorks['+i+'].tag=this.value"></div></div>'+
+      '<div class="f"><label>标题</label><input type="text" value="'+(w.title||'')+'" onchange="tempWorks['+i+'].title=this.value"></div>'+
+      '<div class="f"><label>描述</label><input type="text" value="'+(w.desc||'')+'" onchange="tempWorks['+i+'].desc=this.value"></div>'+
+      '<div class="f"><label>封面文件 👇</label><div class="drop-zone" id="dz_wcover_'+i+'"><div class="dz-icon">📁</div><div class="dz-text">拖入<b>图片/视频</b>作为封面</div><img class="dz-preview"><video class="dz-preview" muted loop></video><button class="dz-del" onclick="event.stopPropagation();removeDropFile(\'dz_wcover_'+i+'\')">✕</button><input type="file" accept="image/*,video/*"></div></div>'+
+      '<div class="f"><label>大文件 (点击查看用, 可选) 👇</label><div class="drop-zone" id="dz_wbig_'+i+'"><div class="dz-icon">📁</div><div class="dz-text">拖入<b>大尺寸文件</b> (可选)</div><img class="dz-preview"><video class="dz-preview" muted loop></video><button class="dz-del" onclick="event.stopPropagation();removeDropFile(\'dz_wbig_'+i+'\')">✕</button><input type="file" accept="image/*,video/*"></div></div>'+
+      '</div>';
+  });
+  div.innerHTML=h;
+  initAllDrops();
+  // Restore previews
+  tempWorks.forEach(function(w,i){
+    if(w.fileKey)previewFromDB('dz_wcover_'+i,w.fileKey);
+    if(w.bigFileKey)previewFromDB('dz_wbig_'+i,w.bigFileKey);
+  });
 }
 
 function previewFromDB(dzId,key){
   getFile(key).then(function(blob){
     if(!blob)return;
-    var info=dropZones[dzId];
-    if(!info)return;
-    info.key=key;
-    info.file=new File([blob],key,{type:blob.type||'image/png'});
-    handleFile(info,info.file);
+    var dd=dropData[dzId];
+    if(!dd)return;
+    dd.key=key;
+    setDropFile(dzId,new File([blob],key,{type:blob.type||'image/png'}));
   }).catch(function(){});
 }
 
+function loadConfig(){
+  try{
+    var D=JSON.parse(localStorage.getItem('folio_config')||'{}');
+    Object.keys(DEFAULTS).forEach(function(k){
+      var el=document.getElementById(k);
+      if(!el)return;
+      if(k==='works'){
+        tempWorks=JSON.parse(JSON.stringify(D.works&&D.works.length?D.works:DEFAULTS.works));
+        renderWorksEditor();
+      }else if(k.endsWith('BgKey')){
+        var bgId=k.replace('Key','');
+        var dzId='dz_'+bgId;
+        var val=D[k]||DEFAULTS[k];
+        if(val)previewFromDB(dzId,val);
+        if(D[bgId+'Type']!==undefined){
+          var sel=document.getElementById(bgId+'Type');
+          if(sel)sel.value=D[bgId+'Type'];
+        }
+      }else if(D[k]!==undefined){el.value=D[k]}
+      else{el.value=DEFAULTS[k]}
+    });
+  }catch(e){console.error(e)}
+}
+
 async function saveConfig(){
-  showToast('⏳ 正在保存文件...');
-
-  // Save background files
+  showToast('⏳ 保存中...');
   var cfg={};
-  var bgMaps=[
-    {dz:'dz_heroBg',typeId:'heroBgType',keyField:'heroBgKey'},
-    {dz:'dz_aboutBg',typeId:'aboutBgType',keyField:'aboutBgKey'},
-    {dz:'dz_worksBg',typeId:'worksBgType',keyField:'worksBgKey'},
-    {dz:'dz_footerBg',typeId:'footerBgType',keyField:'footerBgKey'}
-  ];
 
-  for(var b=0;b<bgMaps.length;b++){
-    var bm=bgMaps[b];
-    var info=dropZones[bm.dz];
-    var key=bm.keyField.replace('Key','')+'_'+Date.now();
-    if(info&&info.file){
-      await saveFile(key,info.file);
-      cfg[bm.keyField]=key;
-      cfg[bm.typeId]=info.file.type.startsWith('video/')?'video':'image';
-      info.key=key;
+  // Background files
+  var bgIds=['heroBg','aboutBg','worksBg','footerBg'];
+  for(var i=0;i<bgIds.length;i++){
+    var id=bgIds[i];
+    var dd=dropData['dz_'+id];
+    if(dd&&dd.file){
+      var key=id+'_'+Date.now();
+      await saveFile(key,dd.file);
+      cfg[id+'Key']=key;
+      cfg[id+'Type']=dd.file.type.startsWith('video/')?'video':'image';
+      dd.key=key;
     }else{
-      // Keep existing or none
-      cfg[bm.keyField]='';
+      cfg[id+'Key']='';
+      cfg[id+'Type']='none';
     }
   }
 
-  // Save work files
-  var worksToSave=[];
-  for(var w=0;w<tempWorks.length;w++){
-    var work=tempWorks[w];
-    var wCover=dropZones['w_cover_'+w];
-    var wBig=dropZones['w_big_'+w];
-    if(wCover&&wCover.file){
-      var ck='work_cover_'+w+'_'+Date.now();
-      await saveFile(ck,wCover.file);
-      work.fileKey=ck;
-      wCover.key=ck;
-    }
-    if(wBig&&wBig.file){
-      var bk='work_big_'+w+'_'+Date.now();
-      await saveFile(bk,wBig.file);
-      work.bigFileKey=bk;
-      wBig.key=bk;
-    }
-    worksToSave.push(work);
+  // Work files
+  var ws=[];
+  for(var j=0;j<tempWorks.length;j++){
+    var w=tempWorks[j];
+    var cd=dropData['dz_wcover_'+j];
+    var bd=dropData['dz_wbig_'+j];
+    if(cd&&cd.file){var ck='wc_'+j+'_'+Date.now();await saveFile(ck,cd.file);w.fileKey=ck;cd.key=ck}
+    if(bd&&bd.file){var bk='wb_'+j+'_'+Date.now();await saveFile(bk,bd.file);w.bigFileKey=bk;bd.key=bk}
+    ws.push(w);
   }
-  cfg.works=worksToSave;
+  cfg.works=ws;
 
-  // Save other fields
+  // Text fields
   Object.keys(DEFAULTS).forEach(function(k){
-    if(k==='works')return;
-    if(k.endsWith('BgKey'))return;
-    if(k.endsWith('BgType'))return;
+    if(k==='works'||k.endsWith('BgKey')||k.endsWith('BgType'))return;
     var el=document.getElementById(k);
     if(el)cfg[k]=el.value;
   });
 
   localStorage.setItem('folio_config',JSON.stringify(cfg));
-  showToast('✅ 全部保存成功！刷新主页面查看效果');
+  showToast('✅ 保存成功！刷新主页面查看');
 }
 
 function resetConfig(){
-  if(!confirm('恢复默认？所有上传的文件和修改将丢失。'))return;
+  if(!confirm('恢复默认？所有文件将丢失。'))return;
   localStorage.removeItem('folio_config');
-  // Clear IndexedDB
-  openDB().then(function(db){var t=db.transaction('files','readwrite');t.objectStore('files').clear()});
+  openDB().then(function(db){db.transaction('files','readwrite').objectStore('files').clear()});
   Object.keys(DEFAULTS).forEach(function(k){
-    if(k==='works'){tempWorks=JSON.parse(JSON.stringify(DEFAULTS.works));renderWorksEditor();return;}
+    if(k==='works'){tempWorks=JSON.parse(JSON.stringify(DEFAULTS.works));renderWorksEditor();return}
     if(k.endsWith('BgKey'))return;
     var el=document.getElementById(k);
     if(el)el.value=DEFAULTS[k];
   });
-  // Clear drop zones
-  Object.keys(dropZones).forEach(function(k){removeFile(dropZones[k])});
+  Object.keys(dropData).forEach(function(k){removeDropFile(k)});
   showToast('↺ 已恢复默认');
 }
 
-function showToast(msg){
-  var t=document.getElementById('toast');
-  t.textContent=msg;t.style.display='block';
-  setTimeout(function(){t.style.display='none'},2500);
-}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},2000)}
 
 document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
-document.getElementById('loginUser').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginPass').focus()});
 </script>
 </body>
 </html>
